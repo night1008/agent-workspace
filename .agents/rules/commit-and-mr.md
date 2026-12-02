@@ -1,6 +1,6 @@
 # 提交与 MR 规范
 
-适用：在 `repos/<repo>/` 内提交 commit 或创建 MR/PR 之前读。
+适用：在 `repos/<repo>/` 内提交 commit 或创建 MR/PR 之前读。当 `repos/<repo>/` 已有提交或 MR 规范（如 `CONTRIBUTING.md`）时，以目标仓库为准；本文件仅作兜底。
 
 ## 规则
 
