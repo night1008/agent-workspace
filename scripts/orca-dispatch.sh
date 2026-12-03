@@ -60,10 +60,12 @@ for w in rows:
     att = p.get("attention") or {}
     print("\t".join(str(x) for x in [
         w.get("dispatchId", ""), w.get("taskId", ""),
-        w.get("agentTerminalHandle") or "",
-        (w.get("resource") or {}).get("worktreeId") or "",
-        w.get("dispatchStatus", ""), w.get("workerState", ""),
-        p.get("outcome", ""), stage.get("activity", ""),
+        w.get("agentTerminalHandle") or w.get("terminal") or "",
+        (w.get("resource") or {}).get("worktreeId") or w.get("workspace") or "",
+        w.get("dispatchStatus") or w.get("state") or "",
+        w.get("workerState") or w.get("terminalState") or "",
+        p.get("outcome") or w.get("outcome") or "",
+        stage.get("activity") or w.get("activity") or "",
         att.get("requiresAction"),
     ]))
 '
@@ -120,7 +122,8 @@ cmd_init() {
   fi
 
   local run
-  run="$(orca orchestration run-create --objective "${objective:-${feature}}" --json | py_get result.run.id)"
+  run="$(orca orchestration run-create --objective "${objective:-${feature}}" --json | py_get result.runId)"
+  [[ -n "${run}" ]] || run="$(orca orchestration run-current --json 2>/dev/null | py_get result.runId || true)"
   [[ -n "${run}" ]] || die "run-create 没有返回 run id"
   printf '%s\n' "${run}" > "${dir}/run"
 
@@ -212,6 +215,9 @@ cmd_doctor() {
   while IFS=$'\t' read -r dispatch task _handle _wt _dstatus _wstate outcome activity req; do
     [[ -z "${dispatch}" ]] && continue
     [[ "${outcome}" == "in_progress" ]] || continue
+    # worker-list 不带 activity（空列会被 IFS 折叠），一律回查 worker-show 拿权威值。
+    activity="$(orca orchestration worker-show --dispatch "${dispatch}" --json \
+      | py_get result.activity 2>/dev/null || true)"
     if [[ "${activity}" == "working" ]]; then
       ok "${task:-?} ${dispatch} activity=working"
     else
