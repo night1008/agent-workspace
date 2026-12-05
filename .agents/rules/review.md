@@ -23,7 +23,7 @@
 2. **Standards 轴审查（规范红线）**：
    - **优先口径**：先按目标仓库 `repos/<repo>/` 自身规范（`AGENTS.md`、`CONTRIBUTING.md`、`docs/standards/`、`Makefile` 等）审查；仅在目标仓库未覆盖的维度上，才回退套用下方 `.agents/rules/` 细则：
    - **注释**：目标仓库无专门约定时，执行 `.agents/rules/comments.md` 检查命令，无新增显见注释，新增注释为纯英文且能回答「为什么」；FAIL 时贴出违规行与文件；
-   - **测试**：目标仓库无专门约定时，执行 `.agents/rules/tests.md` 检查命令，新增测试均为端到端，或符合四类单测例外；FAIL 时贴出违规文件；
+   - **测试**：目标仓库无专门约定时，执行 `.agents/rules/tests.md` 检查命令，新增非端到端测试均附理由，且同一行为不重复断言；FAIL 时贴出违规文件；
    - **语言**：目标仓库无专门命令时，按文件类型执行对应规则命令（`ts.md` 跑 `tsc --noEmit`、`go.md` 跑 `go test -race`、`shell.md` 跑 `shellcheck`）；FAIL 时贴出报错原文；
    - **提交**：目标仓库无专门约定时，执行 `.agents/rules/commit-and-mr.md` 检查命令，分支与 commit 标题带任务号，正文符合三要素。
 3. **Spec 轴审查（需求与断言核验）**：
