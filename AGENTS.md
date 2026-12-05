@@ -13,7 +13,6 @@
 | `repos.example.tsv` | 仓库清单模板；本机清单 `repos.tsv` 不入 git |
 | `scripts/workspace.sh` | init / clone / check / new / add / remove / update |
 | `scripts/orca-dispatch.sh` | Orca 派工与编排命令 |
-| `README.md`、`.agents/handbook/` | 脚手架设计与用法；按路径直读 |
 
 ## 开工
 
@@ -41,9 +40,7 @@
 ## 约定
 
 - 跨仓库规则只写在 `.agents/rules/`；业务仓库自身约定只写在该仓库内。
-- 新增共享 skill 用 `scripts/workspace.sh new <name>`；第三方 skill 用 `scripts/workspace.sh add <repo> <路径>` 软链引入。
 - 业务改动在各仓库内提交（`git -C repos/<repo> ...`）；本仓库仅提交脚手架与共享规则。
-- 注释先看目标仓库约定；未约定再按 `.agents/rules/comments.md` 执行。
 - 设计与审查时带上极限四问：能否快 100 倍？能否删掉一半代码？修过的 bug 能否变成 property test？隐式不变量能否证明，或找到反例？答案只作为候选提出，不擅自扩大范围。
 - 让你分析时只给分析：写代码等我明确说动手。
 - 回复用中文，commit message 用中文（Conventional Commits 类型前缀保留英文）。
