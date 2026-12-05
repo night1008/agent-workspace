@@ -21,11 +21,11 @@
    git diff "$BASE"...HEAD --stat
    ```
 2. **Standards 轴审查（规范红线）**：
-   - **优先口径**：先按目标仓库 `repos/<repo>/` 自身规范（`AGENTS.md`、`CONTRIBUTING.md`、`docs/standards/`、`Makefile` 等）审查；仅在目标仓库未覆盖的维度上，才回退套用下方 `.agents/rules/` 细则：
-   - **注释**：目标仓库无专门约定时，执行 `.agents/rules/comments.md` 检查命令，无新增显见注释，新增注释为纯英文且能回答「为什么」；FAIL 时贴出违规行与文件；
-   - **测试**：目标仓库无专门约定时，执行 `.agents/rules/tests.md` 检查命令，新增非端到端测试均附理由，且同一行为不重复断言；FAIL 时贴出违规文件；
-   - **语言**：目标仓库无专门命令时，按文件类型执行对应规则命令（`ts.md` 跑 `tsc --noEmit`、`go.md` 跑 `go test -race`、`shell.md` 跑 `shellcheck`）；FAIL 时贴出报错原文；
-   - **提交**：目标仓库无专门约定时，执行 `.agents/rules/commit-and-mr.md` 检查命令，分支与 commit 标题带任务号，正文符合三要素。
+   - 先按目标仓库自身规范审查，未覆盖的维度再套用以下细则：
+   - **注释**：执行 `.agents/rules/comments.md` 检查命令，无新增显见注释，新增注释为纯英文且能回答「为什么」；FAIL 时贴出违规行与文件；
+   - **测试**：执行 `.agents/rules/tests.md` 检查命令，新增非端到端测试均附理由，且同一行为不重复断言；FAIL 时贴出违规文件；
+   - **语言**：按文件类型执行对应规则命令（`ts.md` 跑 `tsc --noEmit`、`go.md` 跑 `go test -race`、`shell.md` 跑 `shellcheck`）；FAIL 时贴出报错原文；
+   - **提交**：执行 `.agents/rules/commit-and-mr.md` 检查命令，分支与 commit 标题带任务号，正文符合三要素。
 3. **Spec 轴审查（需求与断言核验）**：
    - 只读模式下逐条独立复跑 `.scratch/<repo>/<feature>/checklist.md` 中对应当前 Task 的命令；
    - 检查实际输出与预期断言是否严格一致；FAIL 时完整保留命令失败的输出。
@@ -53,6 +53,15 @@
    ## Blockers
    - None（若 PASS）
    - <阻断问题与精准修复指引，附带上述证据引用>（若 FAIL）
+
+   ## Followups
+   - <不阻塞裁决的建议，同步追加到 `.scratch/<repo>/<feature>/followups.md`>；无则写 None
    ```
 
 5. **裁决效力**：任一项 FAIL 即最终裁决 FAIL。全项 PASS 且证据链完整才判通过。
+6. **收敛判据**：
+   - **PASS 只看闭合项**：清单 C 项与 Standards 轴全部 PASS 即判 PASS，此外不得判 FAIL。
+   - **唯一可阻塞的新发现**：本期范围内的正确性、安全或数据错误，且附确定性证据（失败命令或可复现输入），追加为新 C 项；命名、风格、重构建议、极限四问一律写入 Followups，不影响裁决。
+   - **复审只看增量**：第 2 轮起仍复跑全部 C 项与 Standards 检查命令以防回归；新意见只针对上轮 FAIL 项与修复引入的 diff，未改动的代码只接受上一条那类新发现。
+   - **已声明即关闭**：plan「本期不做」「已接受风险」覆盖的意见，引用对应条目后关闭，不判 FAIL。
+   - **轮次计入重试上限**：每轮 FAIL 都计入 `.agents/rules/dev-flow.md` 的重试上限，不论原因是否相同；达到上限开决策门。

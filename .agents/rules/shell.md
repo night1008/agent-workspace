@@ -6,7 +6,8 @@
 
 1. **执行边界**：在目标仓库根目录执行检查，且仅检查当前变更的文件：
    ```bash
-   shellcheck -x $(git diff --name-only origin/master...HEAD -- <改动目录> | grep '\.sh$')
+   BASE=${BASE:-$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/main)}
+   shellcheck -x $(git diff --name-only "$BASE"...HEAD -- <改动目录> | grep '\.sh$')
    ```
 2. **退出防御**：`cd` 命令必须带失败中断：`cd ... || exit 1`（SC2164）。
 3. **变量防分词**：变量展开一律用双引号包裹，显式分词除外（SC2086 / SC2046）。

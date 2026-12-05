@@ -11,7 +11,7 @@
 5. **包管理器锁定**：严格匹配锁文件（`pnpm-lock.yaml` → `pnpm`，`package-lock.json` → `npm`），严禁混用包管理器或手动修改 lockfile。
 6. **副作用纯净**：副作用集中于 `useEffect` 且依赖项写全，禁止无故压制 `react-hooks/exhaustive-deps`。
 7. **文案语言**：用户可见文案使用中文且集中存放在常量或 i18n 配置中；内部日志与错误一律使用英文。
-8. **测试与快照**：禁止快照测试。按 `.agents/rules/tests.md` 执行，无可用 E2E 设施时走冒烟命令证据，禁止无授权搭建测试框架。
+8. **禁止快照测试**：其余测试要求见 `.agents/rules/tests.md`。
 
 ## 检查
 
