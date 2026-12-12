@@ -130,7 +130,6 @@ mv /tmp/repos.tsv.bak repos.tsv                 # 本机那份放回来（已在
 | `.agents/rules/review.md` | 独立双轴审查与验收裁决规则 | 核心审查规范，不依赖第三方 |
 | `.agents/rules/dev-flow.md` | 五步交付流规则 | 核心流程规范 |
 | `.agents/rules/{ts,go,shell}.md` | 语言规范 | 按需使用 |
-| `.agents/rules/before-implementing.md` | 对齐协议 | 通用规则 |
 | `.agents/rules/_template.md` | 新规则模板 | 留着 |
 
 第三方内容在本仓库一律以**软链订阅**的形式存在：本体在 `repos/`，`.agents/skills/` 只有相对软链，升级 = `git -C repos/<repo> pull`。

@@ -22,10 +22,9 @@
 
 | 当你…… | 先读 |
 | --- | --- |
-| 做需求 / 设计 / 实现 / 测试（任何功能开发） | `.agents/rules/dev-flow.md` |
+| 做需求 / 设计 / 实现 / 测试 / 大改前对齐方案 | `.agents/rules/dev-flow.md` |
 | 用 Orca 编排（主 agent 派工、子 agent 开发与验收） | `.agents/rules/orchestration.md` |
-| 写检查清单 | `.agents/rules/checklist.md` |
-| 独立审查代码变更或做验收裁决 | `.agents/rules/review.md` |
+| 写检查清单、独立审查代码变更或做验收裁决 | `.agents/rules/review.md` |
 | 写代码注释或审注释 | `.agents/rules/comments.md` |
 | 写或改测试 | `.agents/rules/tests.md` |
 | 写或改 Go 代码 | `.agents/rules/go.md` |
@@ -34,7 +33,6 @@
 | 写 commit message 或开 MR | `.agents/rules/commit-and-mr.md` |
 | 用中文回复或写中文文本 | `.agents/rules/chinese.md` |
 | 用户输入英文时提供表达建议 | `.agents/rules/english.md` |
-| 大改之前先对齐方案 | `.agents/rules/before-implementing.md` |
 | 新增一条跨仓库规则 | `.agents/rules/_template.md` |
 
 ## 约定
@@ -42,5 +40,6 @@
 - 跨仓库规则只写在 `.agents/rules/`；业务仓库自身约定只写在该仓库内。
 - 业务改动在各仓库内提交（`git -C repos/<repo> ...`）；本仓库仅提交脚手架与共享规则。
 - 设计时带上极限四问：能否快 100 倍？能否删掉一半代码？修过的 bug 能否变成 property test？隐式不变量能否证明，或找到反例？答案只作为候选提出，不擅自扩大范围；审查时只写入 followups，不作为 FAIL 依据。
+- 编码原则：高内聚低耦合、优先线性控制流避免深层嵌套；显式暴露内部状态与参数，仅外部接口设默认值；以静态检查（Lint）替代人为约定。
 - 让你分析时只给分析：写代码等我明确说动手。
 - 回复用中文，commit message 用中文（Conventional Commits 类型前缀保留英文）。
